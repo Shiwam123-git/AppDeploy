@@ -1,0 +1,18 @@
+pipeline{
+    agent any;
+
+    environment {
+        AWS_ACCOUNT_ID ='577811233724' 
+        AWS_REGION = 'us-east-1'
+        ECR_REPO_NAME = ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/nginx
+        IMAGE_TAG = ${BUILD_NUMBER}
+        CLUSTER_NAME = 'eks-cluster'
+
+    }
+
+    stages{
+        stage('checkout code') {
+            steps{
+                git '
+    }
+}
