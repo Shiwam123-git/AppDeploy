@@ -1,0 +1,31 @@
+apiVersion : apps/v1
+kind : deployment
+metadata:
+  name : nginx-deployment 
+spec:
+  replicas : 3
+  selector:
+     matchLabels:
+      app : nginx
+  template:
+    metadata:
+      labels:
+        app : nginx
+    spec:
+      containers: 
+         - name : nginx
+           image : aws_account_id.dkr.ecr.region.amazonaws.com/nginx:latest
+           ports :
+             -containerPort : 80
+           readinessProbe:
+             httpGet: /
+             initialDelaySeconds: 5
+             periodSeconds: 10
+
+           livenessProbe:
+             httpGet: /
+             initialDelaySeconds: 15
+             periodSeconds: 20
+
+        
+

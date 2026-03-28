@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+  <h1>🚀 NGINX + Backend + Redis</h1>
+  <button onclick="callAPI()">Call API</button>
+
+  <script>
+    async function callAPI() {
+      const res = await fetch('/api');
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+
+</body></html>
